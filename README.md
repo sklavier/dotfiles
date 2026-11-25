@@ -3,12 +3,21 @@
 ## Preview
 
 <p align="center">
-  <img src="screenshot/screenshot2.jpeg" alt="chill image" width="900">
+  <img src="screenshot/20261125_112912.png" alt="chill image" width="900">
 </p>
 
 <p align="center">
-  <img src="screenshot/screenshot1.jpeg" alt="another chill image" width="900">
+  <img src="screenshot/20261125_112947.png" alt="another chill image" width="900">
 </p>
+
+<p align="center">
+  <img src="screenshot/20261125_113013.png" alt="another chill image" width="900">
+</p>
+
+<p align="center">
+  <img src="screenshot/20261125_113721.png" alt="another chill image" width="900">
+</p>
+
 
 ## Cloning the Repository
 To get started, clone the repository to your local machine:
