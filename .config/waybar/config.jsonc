@@ -42,7 +42,7 @@
   },
 
   "network": {
-      "interface": "wlo1", //depens of your wifi interface, use `ip link` to find it
+      "interface": "wlp2s0", //depens of your wifi interface, use `ip link` to find it
       "format": "{ifname}",
       "format-wifi": "{ipaddr}  ",
       "format-ethernet": "{ifname}  ",
