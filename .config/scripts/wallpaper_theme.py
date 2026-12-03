@@ -201,6 +201,25 @@ entry, prompt {{ text-color: @foreground; }}
     (CACHE / "colors-rofi-dark.rasi").write_text(rofi, encoding="utf-8")
 
 
+def reload_gtk_theme():
+    running = subprocess.run(["pgrep", "-ix", "thunar"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
+    if not running:
+        return
+    try:
+        current = subprocess.check_output(
+            ["gsettings", "get", "org.gnome.desktop.interface", "gtk-theme"],
+            text=True,
+            stderr=subprocess.DEVNULL,
+        ).strip().strip("'")
+    except (OSError, subprocess.CalledProcessError):
+        return
+    if not current:
+        return
+    temp_theme = "Default" if current != "Default" else "Adwaita"
+    subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", temp_theme], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    subprocess.run(["gsettings", "set", "org.gnome.desktop.interface", "gtk-theme", current], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
 def restart_if_running(program):
     running = subprocess.run(["pgrep", "-x", program], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0
     if not running:
@@ -238,6 +257,7 @@ def apply_wallpaper(wallpaper, set_wallpaper=True):
     subprocess.run(["pkill", "-USR1", "-x", "kitty"], check=False, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
     restart_if_running("waybar")
     restart_if_running("swayosd-server")
+    reload_gtk_theme()
     return colors
 
 

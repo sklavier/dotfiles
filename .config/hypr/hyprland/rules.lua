@@ -6,6 +6,7 @@ hl.window_rule({
     },
     float = true,
     move = { 24, "monitor_h/2-window_h/2" },
+    animation = "slide left",
 })
 
 hl.window_rule({
@@ -39,15 +40,6 @@ hl.window_rule({
     match = { class = "xdg-desktop-portal-gtk" },
     float = true,
     center = true,
-})
-
-hl.window_rule({
-    name = "windowrule-1",
-    match = { class = "^(ranger-float)$" },
-    float = true,
-    size = { "(monitor_w*0.7)", "(monitor_h*0.7)" },
-    center = true,
-    opacity = 0.9,
 })
 
 hl.window_rule({

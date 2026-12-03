@@ -43,10 +43,10 @@ pipewire-pulse
 playerctl
 python-pywal
 python-pywalfox
-ranger
 rofi
 swaync
 swww
+thunar
 toilet
 ttf-0xproto-nerd
 ttf-3270-nerd

@@ -10,7 +10,7 @@ import Qt.labs.folderlistmodel
 Window {
     id: root
 
-    width: 360
+    width: 200
     height: Math.min(900, Screen.height - 40)
     x: 24
     y: (Screen.height - height) / 2
@@ -29,7 +29,6 @@ Window {
     property color backgroundColor: "#10151b"
     property color surfaceColor: "#18212a"
     property color borderColor: "#303a44"
-    property string statusText: "Elige un fondo para actualizar tu entorno"
     property bool applying: false
     property string currentWallpaper: ""
 
@@ -140,9 +139,7 @@ Window {
                 root.surfaceColor = palette.surface
                 root.borderColor = palette.border
                 root.currentWallpaper = palette.wallpaper
-                root.statusText = "Actual: " + palette.wallpaper.split("/").pop()
             } catch (error) {
-                root.statusText = "Elige un fondo para actualizar tu entorno"
             }
         }
     }
@@ -156,10 +153,8 @@ Window {
 
         onExited: function(exitCode, exitStatus) {
             root.applying = false
-            if (exitCode !== 0) {
-                root.statusText = "No se pudo aplicar el tema. Comprueba awww y la imagen."
+            if (exitCode !== 0)
                 return
-            }
 
             try {
                 const palette = JSON.parse(processOutput.text)
@@ -171,9 +166,7 @@ Window {
                 root.surfaceColor = palette.surface
                 root.borderColor = palette.border
                 root.currentWallpaper = palette.wallpaper
-                root.statusText = "Tema aplicado: " + palette.wallpaper.split("/").pop()
             } catch (error) {
-                root.statusText = "Wallpaper aplicado"
             }
         }
     }
@@ -185,49 +178,27 @@ Window {
         clip: true
 
         Rectangle {
+            id: topAccentBar
             anchors.left: parent.left
             anchors.right: parent.right
             anchors.top: parent.top
             height: 3
             color: root.accent
+
+            SequentialAnimation on opacity {
+                running: root.applying
+                loops: Animation.Infinite
+                alwaysRunToEnd: true
+                NumberAnimation { to: 0.35; duration: 420; easing.type: Easing.InOutQuad }
+                NumberAnimation { to: 1.0; duration: 420; easing.type: Easing.InOutQuad }
+            }
         }
 
         ColumnLayout {
             anchors.fill: parent
-            anchors.margins: 28
-            spacing: 18
-
-            RowLayout {
-                Layout.fillWidth: true
-                spacing: 14
-
-                ColumnLayout {
-                    Layout.fillWidth: true
-                    spacing: 2
-
-                    Text {
-                        text: "Temas de escritorio"
-                        color: root.textColor
-                        font.family: "JetBrainsMono Nerd Font"
-                        font.pixelSize: 22
-                        font.weight: Font.DemiBold
-                    }
-
-                    Text {
-                        text: wallpaperModel.count + " fondos"
-                        color: root.mutedColor
-                        font.family: "JetBrainsMono Nerd Font"
-                        font.pixelSize: 12
-                    }
-                }
-
-            }
-
-            Rectangle {
-                Layout.fillWidth: true
-                Layout.preferredHeight: 1
-                color: root.borderColor
-            }
+            anchors.margins: 14
+            anchors.topMargin: 16
+            spacing: 12
 
             GridView {
                 id: wallpaperGrid
@@ -235,8 +206,8 @@ Window {
                 Layout.fillHeight: true
                 clip: true
                 model: wallpaperModel
-                cellWidth: width / 2
-                cellHeight: 190
+                cellWidth: width
+                cellHeight: 108
                 boundsBehavior: Flickable.StopAtBounds
                 ScrollBar.vertical: ScrollBar {
                     policy: ScrollBar.AsNeeded
@@ -245,20 +216,19 @@ Window {
                 delegate: Item {
                     property int wallpaperIndex: index
                     property string wallpaperPath: wallpaperModel.get(wallpaperIndex, "filePath")
-                    property string wallpaperName: wallpaperModel.get(wallpaperIndex, "fileName")
                     width: wallpaperGrid.cellWidth
                     height: wallpaperGrid.cellHeight
 
                     Rectangle {
                         id: tile
                         anchors.fill: parent
-                        anchors.margins: 7
+                        anchors.margins: 5
                         radius: 8
                         color: root.surfaceColor
                         clip: true
 
                         Behavior on scale { NumberAnimation { duration: 160; easing.type: Easing.OutCubic } }
-                        scale: hoverArea.containsMouse ? 1.015 : 1
+                        scale: hoverArea.containsMouse ? 1.02 : 1
 
                         Image {
                             anchors.fill: parent
@@ -269,39 +239,16 @@ Window {
                         }
 
                         Rectangle {
-                            anchors.left: parent.left
+                            visible: root.currentWallpaper === wallpaperPath
                             anchors.right: parent.right
                             anchors.bottom: parent.bottom
-                            height: 66
-                            gradient: Gradient {
-                                GradientStop { position: 0.0; color: "transparent" }
-                                GradientStop { position: 1.0; color: Qt.alpha(root.backgroundColor, 0.92) }
-                            }
-                        }
-
-                        RowLayout {
-                            anchors.left: parent.left
-                            anchors.right: parent.right
-                            anchors.bottom: parent.bottom
-                            anchors.margins: 12
-                            spacing: 8
-
-                            Text {
-                                Layout.fillWidth: true
-                                text: wallpaperName
-                                color: root.textColor
-                                font.family: "JetBrainsMono Nerd Font"
-                                font.pixelSize: 12
-                                elide: Text.ElideMiddle
-                            }
-
-                            Rectangle {
-                                visible: root.currentWallpaper === wallpaperPath
-                                width: 9
-                                height: 9
-                                radius: 5
-                                color: root.accentAlt
-                            }
+                            anchors.margins: 8
+                            width: 10
+                            height: 10
+                            radius: 5
+                            color: root.accentAlt
+                            border.width: 1.5
+                            border.color: root.backgroundColor
                         }
 
                         MouseArea {
@@ -313,7 +260,6 @@ Window {
                                 if (root.applying)
                                     return
                                 root.applying = true
-                                root.statusText = "Analizando colores y aplicando wallpaper…"
                                 themeProcess.command = ["python3", "/home/skl4vier/.config/scripts/wallpaper_theme.py", wallpaperPath]
                                 themeProcess.running = true
                             }
@@ -324,18 +270,13 @@ Window {
                             radius: 8
                             color: "transparent"
                             border.width: 2
-                            border.color: root.accent
+                            border.color: root.currentWallpaper === wallpaperPath
+                                ? root.accentAlt
+                                : (hoverArea.containsMouse ? root.accent : root.borderColor)
+
+                            Behavior on border.color { ColorAnimation { duration: 150 } }
                         }
                     }
-                }
-
-                Text {
-                    anchors.centerIn: parent
-                    visible: wallpaperModel.count === 0
-                    text: "No hay imágenes en ~/Imágenes/Wallpapers"
-                    color: root.mutedColor
-                    font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 14
                 }
             }
 
@@ -347,39 +288,27 @@ Window {
 
             RowLayout {
                 Layout.fillWidth: true
-                spacing: 12
+                spacing: 6
 
-                Row {
-                    spacing: 6
-                    Repeater {
-                        model: [root.accent, root.accentAlt, root.surfaceColor]
-                        delegate: Rectangle {
-                            required property color modelData
-                            width: 16
-                            height: 16
-                            radius: 5
-                            color: modelData
-                            border.width: 1
-                            border.color: Qt.alpha(root.textColor, 0.16)
-                        }
+                Repeater {
+                    model: [
+                        root.backgroundColor,
+                        root.surfaceColor,
+                        root.borderColor,
+                        root.accent,
+                        root.accentAlt
+                    ]
+                    delegate: Rectangle {
+                        required property color modelData
+                        Layout.fillWidth: true
+                        Layout.preferredHeight: 16
+                        radius: 5
+                        color: modelData
+                        border.width: 1
+                        border.color: Qt.alpha(root.textColor, 0.2)
+
+                        Behavior on color { ColorAnimation { duration: 220 } }
                     }
-                }
-
-                Text {
-                    Layout.fillWidth: true
-                    text: root.statusText
-                    color: root.mutedColor
-                    font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 11
-                    elide: Text.ElideRight
-                }
-
-                Text {
-                    text: "SUPER  SHIFT  W"
-                    color: root.accent
-                    font.family: "JetBrainsMono Nerd Font"
-                    font.pixelSize: 10
-                    font.weight: Font.DemiBold
                 }
             }
         }

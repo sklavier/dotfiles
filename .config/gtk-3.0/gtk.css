@@ -1,0 +1,274 @@
+@import url("file:///home/skl4vier/.cache/wal/wallpaper-theme.css");
+
+@define-color theme_bg_color @theme_background;
+@define-color theme_fg_color @theme_text;
+@define-color theme_base_color @theme_background;
+@define-color theme_text_color @theme_text;
+@define-color theme_selected_bg_color @theme_accent;
+@define-color theme_selected_fg_color @theme_background;
+@define-color insensitive_bg_color @theme_surface;
+@define-color insensitive_fg_color @theme_dim;
+@define-color theme_unfocused_bg_color @theme_surface;
+@define-color theme_unfocused_base_color @theme_surface;
+@define-color theme_unfocused_fg_color @theme_dim;
+@define-color theme_unfocused_text_color @theme_dim;
+@define-color theme_unfocused_selected_bg_color @theme_border;
+@define-color theme_unfocused_selected_fg_color @theme_text;
+@define-color borders @theme_border;
+@define-color unfocused_borders @theme_border;
+
+window.thunar,
+window.thunar .background,
+.thunar {
+    background-color: @theme_background;
+    color: @theme_text;
+}
+
+window.thunar:backdrop,
+window.thunar .background:backdrop,
+.thunar:backdrop {
+    background-color: @theme_background;
+    color: @theme_dim;
+}
+
+window.thunar headerbar,
+window.thunar menubar,
+window.thunar toolbar,
+window.thunar .primary-toolbar,
+window.thunar .location-bar {
+    background-color: @theme_background;
+    background-image: none;
+    color: @theme_text;
+    border-color: @theme_border;
+    box-shadow: none;
+}
+
+window.thunar headerbar:backdrop,
+window.thunar menubar:backdrop,
+window.thunar toolbar:backdrop {
+    background-color: @theme_background;
+    background-image: none;
+    color: @theme_dim;
+}
+
+window.thunar .sidebar,
+window.thunar placessidebar,
+window.thunar placessidebar .view,
+window.thunar .sidebar treeview.view,
+window.thunar .shortcuts-pane,
+window.thunar .tree-pane {
+    background-color: @theme_surface;
+    color: @theme_text;
+    border-color: @theme_border;
+}
+
+window.thunar placessidebar row {
+    background-color: transparent;
+    color: @theme_text;
+    border-radius: 6px;
+    margin: 1px 4px;
+}
+
+window.thunar placessidebar row:hover {
+    background-color: alpha(@theme_accent, 0.16);
+}
+
+window.thunar placessidebar row:selected,
+window.thunar placessidebar row:selected:focus,
+window.thunar .sidebar treeview.view:selected {
+    background-color: @theme_accent;
+    color: @theme_background;
+}
+
+window.thunar placessidebar row:selected label,
+window.thunar placessidebar row:selected image {
+    color: @theme_background;
+}
+
+window.thunar .standard-view,
+window.thunar .view,
+window.thunar iconview,
+window.thunar treeview.view {
+    background-color: @theme_background;
+    color: @theme_text;
+}
+
+window.thunar .view:backdrop,
+window.thunar iconview:backdrop,
+window.thunar treeview.view:backdrop {
+    background-color: @theme_background;
+    color: @theme_text;
+}
+
+window.thunar .split-view-inactive-pane .view {
+    background-color: @theme_surface;
+}
+
+window.thunar .view:selected,
+window.thunar .view:selected:focus,
+window.thunar iconview:selected,
+window.thunar iconview:selected:focus,
+window.thunar treeview.view:selected,
+window.thunar treeview.view:selected:focus {
+    background-color: @theme_accent;
+    color: @theme_background;
+}
+
+window.thunar treeview.view:hover {
+    background-color: alpha(@theme_accent, 0.14);
+}
+
+window.thunar treeview header button {
+    background-color: @theme_surface;
+    background-image: none;
+    color: @theme_dim;
+    border-color: @theme_border;
+    box-shadow: none;
+}
+
+window.thunar treeview header button:hover {
+    color: @theme_text;
+    background-color: alpha(@theme_accent, 0.16);
+}
+
+window.thunar entry,
+window.thunar spinbutton {
+    background-color: @theme_surface;
+    background-image: none;
+    color: @theme_text;
+    border-color: @theme_border;
+    caret-color: @theme_accent;
+    box-shadow: none;
+}
+
+window.thunar entry:focus {
+    border-color: @theme_accent;
+}
+
+window.thunar entry selection {
+    background-color: @theme_accent;
+    color: @theme_background;
+}
+
+window.thunar button,
+window.thunar .path-bar button,
+window.thunar .location-button {
+    background-color: @theme_surface;
+    background-image: none;
+    color: @theme_text;
+    border-color: @theme_border;
+    box-shadow: none;
+    text-shadow: none;
+    -gtk-icon-shadow: none;
+}
+
+window.thunar button.flat {
+    background-color: transparent;
+    border-color: transparent;
+}
+
+window.thunar button:hover,
+window.thunar .path-bar button:hover,
+window.thunar .location-button:hover {
+    background-color: alpha(@theme_accent, 0.22);
+    background-image: none;
+    border-color: @theme_accent;
+    color: @theme_text;
+}
+
+window.thunar button:checked,
+window.thunar button:active,
+window.thunar .path-bar button:checked,
+window.thunar .path-bar button:active {
+    background-color: @theme_accent;
+    background-image: none;
+    border-color: @theme_accent;
+    color: @theme_background;
+}
+
+window.thunar notebook > header {
+    background-color: @theme_background;
+    border-color: @theme_border;
+}
+
+window.thunar notebook > header > tabs > tab {
+    background-color: @theme_surface;
+    background-image: none;
+    color: @theme_dim;
+    border-color: @theme_border;
+    box-shadow: none;
+}
+
+window.thunar notebook > header > tabs > tab:hover {
+    color: @theme_text;
+}
+
+window.thunar notebook > header > tabs > tab:checked {
+    background-color: @theme_background;
+    color: @theme_text;
+    box-shadow: inset 0 -2px @theme_accent;
+}
+
+window.thunar scrollbar {
+    background-color: @theme_background;
+    border-color: @theme_border;
+}
+
+window.thunar scrollbar slider {
+    background-color: @theme_border;
+    border-radius: 99px;
+    min-width: 6px;
+    min-height: 6px;
+}
+
+window.thunar scrollbar slider:hover {
+    background-color: @theme_accent;
+}
+
+window.thunar scrollbar slider:active {
+    background-color: @theme_accent_alt;
+}
+
+window.thunar separator,
+window.thunar paned > separator {
+    background-color: @theme_border;
+    color: @theme_border;
+}
+
+window.thunar statusbar {
+    background-color: @theme_background;
+    color: @theme_dim;
+    border-top: 1px solid @theme_border;
+}
+
+window.thunar .rubberband,
+window.thunar rubberband {
+    border: 1px solid @theme_accent;
+    background-color: alpha(@theme_accent, 0.2);
+}
+
+window.thunar menu,
+menu {
+    background-color: @theme_surface;
+    color: @theme_text;
+    border: 1px solid @theme_border;
+}
+
+window.thunar menuitem,
+menuitem {
+    background-color: transparent;
+    color: @theme_text;
+}
+
+window.thunar menuitem:hover,
+menuitem:hover {
+    background-color: @theme_accent;
+    color: @theme_background;
+}
+
+window.thunar popover.background,
+popover.background {
+    background-color: @theme_surface;
+    color: @theme_text;
+    border: 1px solid @theme_border;
+}

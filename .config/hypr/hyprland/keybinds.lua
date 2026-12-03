@@ -1,5 +1,5 @@
 local terminal = "kitty"
-local file_manager = "kitty --class ranger-float -e ranger"
+local file_manager = "thunar"
 local menu = "rofi -show drun -show-icons"
 local browser = "firefox"
 local main_mod = "SUPER"
